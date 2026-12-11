@@ -467,6 +467,20 @@
   .daily-goal-count{ font-size:12px; color:var(--text-muted2); font-weight:700; }
   .daily-goal-track{ height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
   .daily-goal-fill{ height:100%; background:var(--kon); border-radius:4px; transition:width .3s ease; }
+  .fl-today-card{
+    margin:0 18px 6px; padding:14px 16px; border:1px solid var(--line); border-radius:14px;
+    background:var(--card-bg);
+  }
+  .fl-today-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
+  .fl-today-label{ font-size:12.5px; font-weight:700; color:var(--text-body); }
+  .fl-today-level{ font-size:11px; font-weight:700; color:#F3ECDF; background:var(--kon-deep); padding:2px 8px; border-radius:999px; }
+  .fl-today-jp{ font-size:16px; font-weight:700; color:var(--text-body); line-height:1.5; margin-bottom:3px; }
+  .fl-today-kana{ font-size:13px; color:var(--kon-deep); margin-bottom:5px; }
+  .fl-today-mean{ font-size:13px; color:var(--text-muted2); margin-bottom:10px; }
+  .fl-today-btns{ display:flex; gap:8px; }
+  .fl-today-btns button{ font-family:inherit; border:1px solid var(--line); background:var(--washi-deep); color:var(--text-body); font-size:12.5px; padding:8px 12px; border-radius:9px; cursor:pointer; }
+  .fl-today-btns .fl-today-play{ font-weight:700; background:var(--kon-deep); color:#F3ECDF; border-color:var(--kon-deep); }
+  .fl-today-btns .fl-today-open{ flex:1; text-align:center; }
   .srs-tag{
     display:inline-block; font-size:10.5px; font-weight:700; color:var(--text-muted2);
     background:var(--washi-deep); border-radius:999px; padding:1px 8px; margin-left:2px;
@@ -737,6 +751,30 @@
   .ws-q-show b{ color:var(--kon); }
   .ws-nav-row{ display:flex; gap:8px; margin-top:16px; }
   .ws-nav-row .ws-btn{ flex:1; padding:12px; font-weight:700; font-size:13px; text-align:center; }
+  .fl-banner{ background:var(--washi-deep); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--sumi); margin-bottom:12px; line-height:1.5; }
+  .fl-card{ background:var(--card-bg); border:1px solid var(--line); border-radius:14px; padding:22px 16px; text-align:center; margin-bottom:12px; }
+  .fl-level{ display:inline-block; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--kon-deep); color:#F3ECDF; margin-bottom:8px; }
+  .fl-tag{ font-size:11px; color:var(--sumi); opacity:.6; margin-bottom:10px; }
+  .fl-jp{ font-size:22px; font-weight:700; color:var(--sumi); line-height:1.5; margin-bottom:6px; word-break:keep-all; }
+  .fl-kana{ font-size:15px; color:var(--kon-deep); margin-bottom:4px; }
+  .fl-kr{ font-size:14px; color:var(--sumi); opacity:.8; margin-bottom:10px; }
+  .fl-mean{ font-size:15px; font-weight:600; color:var(--sumi); }
+  .fl-progress{ height:6px; background:var(--washi-deep); border-radius:999px; overflow:hidden; margin:10px 0 6px; }
+  .fl-progress-bar{ height:100%; background:var(--kon); transition:width .2s linear; width:0%; }
+  .fl-progress-text{ text-align:center; font-size:12px; color:var(--sumi); opacity:.7; margin-bottom:10px; }
+  .fl-controls{ display:flex; gap:8px; justify-content:center; margin-bottom:10px; flex-wrap:wrap; }
+  .fl-controls button{ font-family:inherit; border:1px solid var(--line); background:var(--card-bg); color:var(--sumi); font-size:13px; padding:9px 14px; border-radius:9px; cursor:pointer; }
+  .fl-controls button.primary{ background:var(--kon-deep); color:#F3ECDF; border-color:var(--kon-deep); font-weight:700; }
+  .fl-controls button.active{ background:var(--kon); color:#fff; border-color:var(--kon); }
+  .fl-opts{ display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; font-size:12.5px; color:var(--sumi); margin-bottom:14px; }
+  .fl-opts label{ display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .fl-list{ max-height:260px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; }
+  .fl-list-item{ padding:9px 12px; border-bottom:1px solid var(--line); font-size:13px; cursor:pointer; display:flex; gap:8px; align-items:baseline; }
+  .fl-list-item:last-child{ border-bottom:none; }
+  .fl-list-item.active{ background:var(--washi-deep); font-weight:700; }
+  .fl-list-item .fl-li-level{ font-size:10px; padding:1px 6px; border-radius:999px; background:var(--kon-deep); color:#F3ECDF; flex-shrink:0; }
+  .fl-list-item .fl-li-jp{ color:var(--sumi); flex-shrink:0; max-width:38%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fl-list-item .fl-li-mean{ color:var(--sumi); opacity:.75; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .ws-kbd-hint{ background:var(--washi-deep); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:10.5px; color:var(--text-muted); font-family:'Noto Serif JP',serif; }
 </style>
 </head>
@@ -767,6 +805,20 @@
         <span class="daily-goal-count" id="daily-goal-count">0 / 20</span>
       </div>
       <div class="daily-goal-track"><div class="daily-goal-fill" id="daily-goal-fill" style="width:0%;"></div></div>
+    </div>
+
+    <div class="fl-today-card" id="fl-today-card" style="display:none;">
+      <div class="fl-today-top">
+        <span class="fl-today-label">🎧 오늘의 문장</span>
+        <span class="fl-today-level" id="fl-today-level"></span>
+      </div>
+      <div class="fl-today-jp" id="fl-today-jp"></div>
+      <div class="fl-today-kana" id="fl-today-kana"></div>
+      <div class="fl-today-mean" id="fl-today-mean"></div>
+      <div class="fl-today-btns">
+        <button class="fl-today-play" id="fl-today-play">▶ 듣기</button>
+        <button class="fl-today-open" id="fl-today-open">흘려듣기에서 이어보기 ›</button>
+      </div>
     </div>
 
     <div class="quick-tools">
@@ -35963,6 +36015,509 @@ function renumberCategorySections(catId){
   });
 }
 renumberCategorySections('quiz');
+</script>
+<script>
+/* ================= 흘려듣기 (초급 N5 → 고급 N4, 자동 연속 재생) ================= */
+(function(){
+  const FL_ID = 201;
+
+  function flBuildData(){
+    const out = [];
+    if(typeof SENTENCE_CATEGORIES !== 'undefined'){
+      SENTENCE_CATEGORIES.forEach(cat=>{
+        (cat.items||[]).forEach(it=>{
+          out.push({ k:it.k, kana:it.kana, r:it.r, kr:it.kr, mean:it.mean, level:it.level||'N5', tag:cat.label||'' });
+        });
+      });
+    }
+    if(typeof DIALOGUE_SCENES !== 'undefined'){
+      DIALOGUE_SCENES.forEach(scene=>{
+        (scene.lines||[]).forEach(line=>{
+          out.push({ k:line.k, kana:line.kana, r:line.r, kr:line.kr, mean:line.mean, level:scene.level||'N5', tag:scene.label||'', speaker:line.speaker });
+        });
+      });
+    }
+    const order = { N5:0, N4:1 };
+    return out
+      .map((it,i)=> ({ it, i }))
+      .sort((a,b)=> (order[a.it.level]??9) - (order[b.it.level]??9) || a.i - b.i)
+      .map(x=> x.it);
+  }
+
+  const FL_DATA = flBuildData();
+
+  const flState = { idx: 0, playing: false, loop: true, auto: true, readKR: true, seq: 0, gapTimer: null, preTimer: null };
+
+  function flSpeak(text, lang, seq, onend){
+    if(!('speechSynthesis' in window)){ flState.preTimer = setTimeout(()=>{ if(seq===flState.seq && onend) onend(); }, 300); return; }
+    flState.preTimer = setTimeout(()=>{
+      if(seq !== flState.seq) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = lang === 'ko-KR' ? Math.min(speechRate + 0.05, 1) : speechRate;
+      utter.volume = 1;
+      utter.pitch = 1;
+      if(lang === 'ko-KR' && koreanVoice) utter.voice = koreanVoice;
+      if(lang === 'ja-JP' && japaneseVoice) utter.voice = japaneseVoice;
+      let done = false;
+      const finish = ()=>{ if(done) return; done = true; if(seq === flState.seq && onend) onend(); };
+      utter.onend = finish;
+      utter.onerror = finish;
+      window.speechSynthesis.speak(utter);
+    }, 150);
+  }
+
+  function flStopSpeak(){
+    flState.seq++;
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if(flState.gapTimer){ clearTimeout(flState.gapTimer); flState.gapTimer = null; }
+    if(flState.preTimer){ clearTimeout(flState.preTimer); flState.preTimer = null; }
+  }
+
+  function flBodyHTML(sectionId){
+    return `
+      <div class="fl-banner">🎧 <b>흘려듣기</b> — 가장 쉬운 N5 문장부터 N4 문장까지 순서대로 자동 재생돼요. 문장을 눈으로 보지 않고 그냥 흘려들으며 익숙해지는 용도예요. 화면에는 문장·히라가나·한글 발음·해석이 함께 보여요.</div>
+      <div class="fl-card">
+        <div class="fl-level" id="fl-level-${sectionId}"></div>
+        <div class="fl-tag" id="fl-tag-${sectionId}"></div>
+        <div class="fl-jp" id="fl-jp-${sectionId}"></div>
+        <div class="fl-kana" id="fl-kana-${sectionId}"></div>
+        <div class="fl-kr" id="fl-kr-${sectionId}"></div>
+        <div class="fl-mean" id="fl-mean-${sectionId}"></div>
+      </div>
+      <div class="fl-progress"><div class="fl-progress-bar" id="fl-bar-${sectionId}"></div></div>
+      <div class="fl-progress-text" id="fl-progress-text-${sectionId}"></div>
+      <div class="fl-controls">
+        <button id="fl-prev-${sectionId}">◀ 이전</button>
+        <button class="primary" id="fl-play-${sectionId}">▶ 재생</button>
+        <button id="fl-next-${sectionId}">다음 ▶</button>
+      </div>
+      <div class="fl-opts">
+        <label><input type="checkbox" id="fl-auto-${sectionId}" checked> 자동으로 다음 문장 재생</label>
+        <label><input type="checkbox" id="fl-readkr-${sectionId}" checked> 한국어 해석도 읽어주기</label>
+        <label><input type="checkbox" id="fl-loop-${sectionId}" checked> 끝까지 가면 처음부터 반복</label>
+      </div>
+      <div class="fl-list" id="fl-list-${sectionId}"></div>
+    `;
+  }
+
+  function flLevelLabel(lv){ return lv==='N4' ? 'N4 · 중급' : 'N5 · 초급'; }
+
+  function flRenderCard(sectionId){
+    const item = FL_DATA[flState.idx];
+    if(!item) return;
+    document.getElementById('fl-level-'+sectionId).textContent = flLevelLabel(item.level);
+    document.getElementById('fl-tag-'+sectionId).textContent = item.tag + (item.speaker ? ` · ${item.speaker}` : '');
+    document.getElementById('fl-jp-'+sectionId).textContent = item.k;
+    document.getElementById('fl-kana-'+sectionId).textContent = item.kana;
+    document.getElementById('fl-kr-'+sectionId).textContent = item.kr ? ('발음: ' + item.kr) : '';
+    document.getElementById('fl-mean-'+sectionId).textContent = item.mean;
+    const pct = Math.round(((flState.idx+1) / FL_DATA.length) * 100);
+    document.getElementById('fl-bar-'+sectionId).style.width = pct + '%';
+    document.getElementById('fl-progress-text-'+sectionId).textContent = `${flState.idx+1} / ${FL_DATA.length}`;
+    const playBtn = document.getElementById('fl-play-'+sectionId);
+    if(playBtn) playBtn.textContent = flState.playing ? '⏸ 일시정지' : '▶ 재생';
+    const listEl = document.getElementById('fl-list-'+sectionId);
+    if(listEl){
+      const active = listEl.querySelector('.fl-list-item.active');
+      if(active) active.classList.remove('active');
+      const row = listEl.querySelector(`[data-i="${flState.idx}"]`);
+      if(row){
+        row.classList.add('active');
+        const rowTop = row.offsetTop, rowBottom = rowTop + row.offsetHeight;
+        const viewTop = listEl.scrollTop, viewBottom = viewTop + listEl.clientHeight;
+        if(rowTop < viewTop) listEl.scrollTop = rowTop;
+        else if(rowBottom > viewBottom) listEl.scrollTop = rowBottom - listEl.clientHeight;
+      }
+    }
+  }
+
+  function flRenderList(sectionId){
+    const listEl = document.getElementById('fl-list-'+sectionId);
+    listEl.innerHTML = FL_DATA.map((it,i)=> `
+      <div class="fl-list-item${i===flState.idx?' active':''}" data-i="${i}">
+        <span class="fl-li-level">${it.level}</span>
+        <span class="fl-li-jp">${it.k}</span>
+        <span class="fl-li-mean">${it.mean}</span>
+      </div>
+    `).join('');
+    listEl.querySelectorAll('.fl-list-item').forEach(row=>{
+      row.addEventListener('click', ()=>{
+        flStopSpeak();
+        flState.idx = +row.dataset.i;
+        flRenderCard(sectionId);
+        if(flState.playing) flPlayCurrent(sectionId);
+      });
+    });
+  }
+
+  function flAdvance(sectionId, mySeq){
+    if(!flState.playing || mySeq !== flState.seq) return;
+    if(!flState.auto) { flState.playing = false; flRenderCard(sectionId); return; }
+    flState.gapTimer = setTimeout(()=>{
+      if(!flState.playing || mySeq !== flState.seq) return;
+      if(flState.idx < FL_DATA.length - 1){
+        flState.idx++;
+      } else if(flState.loop){
+        flState.idx = 0;
+      } else {
+        flState.playing = false;
+        flRenderCard(sectionId);
+        return;
+      }
+      flRenderCard(sectionId);
+      flPlayCurrent(sectionId);
+    }, 900);
+  }
+
+  function flPlayCurrent(sectionId){
+    const item = FL_DATA[flState.idx];
+    if(!item) return;
+    const mySeq = flState.seq;
+    flSpeak(item.kana, 'ja-JP', mySeq, ()=>{
+      if(!flState.playing || mySeq !== flState.seq) return;
+      if(flState.readKR && item.mean){
+        flState.gapTimer = setTimeout(()=>{
+          if(!flState.playing || mySeq !== flState.seq) return;
+          flSpeak(item.mean, 'ko-KR', mySeq, ()=> flAdvance(sectionId, mySeq));
+        }, 500);
+      } else {
+        flAdvance(sectionId, mySeq);
+      }
+    });
+  }
+
+  function flTogglePlay(sectionId){
+    flState.playing = !flState.playing;
+    flRenderCard(sectionId);
+    if(flState.playing){ flPlayCurrent(sectionId); }
+    else { flStopSpeak(); }
+  }
+
+  function flStep(sectionId, delta){
+    flStopSpeak();
+    flState.idx = (flState.idx + delta + FL_DATA.length) % FL_DATA.length;
+    flRenderCard(sectionId);
+    if(flState.playing) flPlayCurrent(sectionId);
+  }
+
+  function flInit(sectionId){
+    flRenderList(sectionId);
+    flRenderCard(sectionId);
+    document.getElementById('fl-play-'+sectionId).addEventListener('click', ()=> flTogglePlay(sectionId));
+    document.getElementById('fl-prev-'+sectionId).addEventListener('click', ()=> flStep(sectionId, -1));
+    document.getElementById('fl-next-'+sectionId).addEventListener('click', ()=> flStep(sectionId, 1));
+    document.getElementById('fl-auto-'+sectionId).addEventListener('change', (e)=>{ flState.auto = e.target.checked; });
+    document.getElementById('fl-readkr-'+sectionId).addEventListener('change', (e)=>{ flState.readKR = e.target.checked; });
+    document.getElementById('fl-loop-'+sectionId).addEventListener('change', (e)=>{ flState.loop = e.target.checked; });
+  }
+
+  function flAddSection(){
+    if(!FL_DATA.length) return;
+    const s = { id: FL_ID, kanji:'聴', title:'흘려듣기', desc:'N5 초급 문장부터 N4 문장까지 자동으로 이어서 재생 · 문장·가나·한글발음·해석 동시 표시', status:'ready', type:'flowlisten' };
+    SECTIONS.push(s);
+    const item = document.createElement('div');
+    item.className = 'menu-item';
+    item.onclick = ()=> showScreen(s.id);
+    item.innerHTML = `<div class="menu-num">${s.kanji}</div><div class="menu-text"><div class="menu-title">${s.title}</div><div class="menu-desc">${s.desc}</div></div><div class="menu-status status-ready">학습가능</div>`;
+    menuItemsById[s.id] = item;
+
+    const screen = document.createElement('div');
+    screen.className = 'screen';
+    screen.id = 'screen-'+s.id;
+    screen.innerHTML = `<div class="screen-header"><button class="back-btn" onclick="smartBack('${s.id}')">‹</button><div class="screen-title-wrap"><div class="screen-num">${s.kanji}</div><div class="screen-title">${s.title}</div></div></div><div class="screen-body">${flBodyHTML(s.id)}</div>`;
+    sectionsContainer.appendChild(screen);
+
+    flInit(s.id);
+
+    const talkCat = CATEGORIES.find(c=> c.id==='talk');
+    if(talkCat && talkCat.sectionIds.indexOf(FL_ID)===-1){
+      talkCat.sectionIds.push(FL_ID);
+    }
+    sectionParentCategory[FL_ID] = 'talk';
+    buildCategoryGrid();
+  }
+
+  flAddSection();
+
+  function flDayIndex(){
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - start) / 86400000);
+    return dayOfYear % FL_DATA.length;
+  }
+
+  function flRenderTodayCard(){
+    const card = document.getElementById('fl-today-card');
+    if(!card || !FL_DATA.length) return;
+    const idx = flDayIndex();
+    const item = FL_DATA[idx];
+    card.style.display = '';
+    document.getElementById('fl-today-level').textContent = flLevelLabel(item.level);
+    document.getElementById('fl-today-jp').textContent = item.k;
+    document.getElementById('fl-today-kana').textContent = item.kana;
+    document.getElementById('fl-today-mean').textContent = item.mean;
+    document.getElementById('fl-today-play').onclick = ()=>{
+      flStopSpeak();
+      const mySeq = flState.seq;
+      flSpeak(item.kana, 'ja-JP', mySeq, ()=>{
+        if(mySeq !== flState.seq) return;
+        setTimeout(()=>{
+          if(mySeq !== flState.seq) return;
+          flSpeak(item.mean, 'ko-KR', mySeq, ()=>{});
+        }, 400);
+      });
+    };
+    document.getElementById('fl-today-open').onclick = ()=>{
+      flStopSpeak();
+      flState.idx = idx;
+      flState.playing = false;
+      showScreen(FL_ID);
+      flRenderCard(FL_ID);
+    };
+  }
+
+  flRenderTodayCard();
+
+  const flOrigShowScreen = showScreen;
+  showScreen = function(id){
+    if(id !== FL_ID){ flStopSpeak(); flState.playing = false; }
+    return flOrigShowScreen(id);
+  };
+})();
+</script>
+<script>
+/* ================= 흘려듣기 2 (N4 심화 지문 · 긴 문단 흘려듣기) ================= */
+(function(){
+  const FL2_ID = 202;
+
+  const FL2_SRC = [
+    { title:'자기소개', level:'N5',
+      k:'はじめまして。わたしは山田と申します。今年二十五歳になりました。東京に住んでいて、会社で働いています。仕事の後は、よく友達と映画を見に行きます。日本語の勉強も頑張っています。しかし、まだまだ下手です。',
+      mean:'처음 뵙겠습니다. 저는 야마다라고 합니다. 올해 25살이 되었습니다. 도쿄에 살고 있고, 회사에서 일하고 있습니다. 퇴근 후에는 자주 친구와 영화를 보러 갑니다. 일본어 공부도 열심히 하고 있습니다. 그러나 아직 서툽니다.' },
+    { title:'오늘의 하루', level:'N5',
+      k:'今日は朝から雨が降っています。だから、傘を持って出かけました。会社に着くと、コーヒーを飲みながら新聞を読みます。午後は会議がありますので、少し忙しいです。仕事が終わったら、まっすぐ家へ帰るつもりです。',
+      mean:'오늘은 아침부터 비가 내리고 있습니다. 그래서 우산을 들고 나왔습니다. 회사에 도착하면 커피를 마시면서 신문을 읽습니다. 오후에는 회의가 있어서 조금 바쁩니다. 일이 끝나면 곧장 집으로 돌아갈 생각입니다.' },
+    { title:'여행 계획', level:'N4',
+      k:'来月、友達と沖縄へ旅行に行くことになりました。飛行機のチケットはもう予約しました。しかし、ホテルはまだ決めていません。海が好きなので、海の近くのホテルを探しています。旅行中は天気が良ければいいと思います。',
+      mean:'다음 달에 친구와 오키나와로 여행을 가게 되었습니다. 비행기 티켓은 이미 예약했습니다. 그러나 호텔은 아직 정하지 않았습니다. 바다를 좋아해서 바다 근처 호텔을 찾고 있습니다. 여행 중에는 날씨가 좋으면 좋겠다고 생각합니다.' },
+    { title:'업무 이메일', level:'N4',
+      k:'田中様　いつもお世話になっております。来週の会議の件について、ご連絡いたします。会議は水曜日の午後二時からの予定です。資料は前日までにメールでお送りします。ご都合が悪い場合は、お手数ですが、早めにご連絡ください。',
+      mean:'다나카 님, 항상 신세 지고 있습니다. 다음 주 회의 건에 대해 연락드립니다. 회의는 수요일 오후 2시부터 열릴 예정입니다. 자료는 전날까지 메일로 보내드리겠습니다. 사정이 안 되시면 번거로우시겠지만 미리 연락 주세요.' },
+    { title:'취미 에세이', level:'N4',
+      k:'わたしの趣味は写真を撮ることです。休みの日はいつもカメラを持って出かけます。先週は公園で桜の写真をたくさん撮りました。写真を撮っていると、時間があっという間に過ぎてしまいます。これからも、もっと色々な場所で写真を撮りたいです。',
+      mean:'제 취미는 사진을 찍는 것입니다. 쉬는 날에는 항상 카메라를 들고 나갑니다. 지난주에는 공원에서 벚꽃 사진을 많이 찍었습니다. 사진을 찍고 있으면 시간이 순식간에 지나가 버립니다. 앞으로도 더 다양한 곳에서 사진을 찍고 싶습니다.' },
+    { title:'건강한 생활습관', level:'N4',
+      k:'最近、健康のために、毎朝走ることにしました。走った後はシャワーを浴びて、朝ご飯をしっかり食べます。前は野菜をあまり食べませんでしたが、今は毎日野菜を食べるようにしています。おかげで、体の調子がよくなりました。',
+      mean:'요즘 건강을 위해서 매일 아침 달리기로 했습니다. 달린 후에는 샤워를 하고 아침밥을 든든히 먹습니다. 전에는 채소를 별로 먹지 않았지만, 지금은 매일 채소를 먹도록 하고 있습니다. 덕분에 몸 상태가 좋아졌습니다.' }
+  ];
+
+  function fl2BuildData(){
+    return FL2_SRC.map(p=> ({
+      level: p.level,
+      tag: p.title + ' · 심화 지문',
+      k: p.k,
+      kana: '',
+      kr: '',
+      mean: p.mean
+    }));
+  }
+
+  const FL2_DATA = fl2BuildData();
+
+  const fl2State = { idx: 0, playing: false, loop: true, auto: true, readKR: true, seq: 0, gapTimer: null, preTimer: null };
+
+  function fl2Speak(text, lang, seq, onend){
+    if(!('speechSynthesis' in window)){ fl2State.preTimer = setTimeout(()=>{ if(seq===fl2State.seq && onend) onend(); }, 300); return; }
+    fl2State.preTimer = setTimeout(()=>{
+      if(seq !== fl2State.seq) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = lang === 'ko-KR' ? Math.min(speechRate + 0.05, 1) : speechRate;
+      utter.volume = 1;
+      utter.pitch = 1;
+      if(lang === 'ko-KR' && koreanVoice) utter.voice = koreanVoice;
+      if(lang === 'ja-JP' && japaneseVoice) utter.voice = japaneseVoice;
+      let done = false;
+      const finish = ()=>{ if(done) return; done = true; if(seq === fl2State.seq && onend) onend(); };
+      utter.onend = finish;
+      utter.onerror = finish;
+      window.speechSynthesis.speak(utter);
+    }, 150);
+  }
+
+  function fl2StopSpeak(){
+    fl2State.seq++;
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if(fl2State.gapTimer){ clearTimeout(fl2State.gapTimer); fl2State.gapTimer = null; }
+    if(fl2State.preTimer){ clearTimeout(fl2State.preTimer); fl2State.preTimer = null; }
+  }
+
+  function fl2BodyHTML(sectionId){
+    return `
+      <div class="fl-banner">🎧 <b>흘려듣기 2</b> — N4 문장으로 이루어진 조금 더 긴 지문(자기소개·이메일·에세이 등)을 흘려듣는 코너예요. 참고로 이 앱에는 N3 이상 자료가 없어서, 있는 문장 중 가장 길고 복잡한 N4 문단들을 모아 '심화'로 구성했어요. 후리가나는 지원되지 않고, 일본어 지문 → 한국어 해석 순으로 재생돼요.</div>
+      <div class="fl-card">
+        <div class="fl-level" id="fl2-level-${sectionId}"></div>
+        <div class="fl-tag" id="fl2-tag-${sectionId}"></div>
+        <div class="fl-jp" id="fl2-jp-${sectionId}"></div>
+        <div class="fl-mean" id="fl2-mean-${sectionId}"></div>
+      </div>
+      <div class="fl-progress"><div class="fl-progress-bar" id="fl2-bar-${sectionId}"></div></div>
+      <div class="fl-progress-text" id="fl2-progress-text-${sectionId}"></div>
+      <div class="fl-controls">
+        <button id="fl2-prev-${sectionId}">◀ 이전</button>
+        <button class="primary" id="fl2-play-${sectionId}">▶ 재생</button>
+        <button id="fl2-next-${sectionId}">다음 ▶</button>
+      </div>
+      <div class="fl-opts">
+        <label><input type="checkbox" id="fl2-auto-${sectionId}" checked> 자동으로 다음 지문 재생</label>
+        <label><input type="checkbox" id="fl2-readkr-${sectionId}" checked> 한국어 해석도 읽어주기</label>
+        <label><input type="checkbox" id="fl2-loop-${sectionId}" checked> 끝까지 가면 처음부터 반복</label>
+      </div>
+      <div class="fl-list" id="fl2-list-${sectionId}"></div>
+    `;
+  }
+
+  function fl2RenderCard(sectionId){
+    const item = FL2_DATA[fl2State.idx];
+    if(!item) return;
+    document.getElementById('fl2-level-'+sectionId).textContent = 'N4 · 심화 지문';
+    document.getElementById('fl2-tag-'+sectionId).textContent = item.tag;
+    document.getElementById('fl2-jp-'+sectionId).textContent = item.k;
+    document.getElementById('fl2-mean-'+sectionId).textContent = item.mean;
+    const pct = Math.round(((fl2State.idx+1) / FL2_DATA.length) * 100);
+    document.getElementById('fl2-bar-'+sectionId).style.width = pct + '%';
+    document.getElementById('fl2-progress-text-'+sectionId).textContent = `${fl2State.idx+1} / ${FL2_DATA.length}`;
+    const playBtn = document.getElementById('fl2-play-'+sectionId);
+    if(playBtn) playBtn.textContent = fl2State.playing ? '⏸ 일시정지' : '▶ 재생';
+    const listEl = document.getElementById('fl2-list-'+sectionId);
+    if(listEl){
+      const active = listEl.querySelector('.fl-list-item.active');
+      if(active) active.classList.remove('active');
+      const row = listEl.querySelector(`[data-i="${fl2State.idx}"]`);
+      if(row){
+        row.classList.add('active');
+        const rowTop = row.offsetTop, rowBottom = rowTop + row.offsetHeight;
+        const viewTop = listEl.scrollTop, viewBottom = viewTop + listEl.clientHeight;
+        if(rowTop < viewTop) listEl.scrollTop = rowTop;
+        else if(rowBottom > viewBottom) listEl.scrollTop = rowBottom - listEl.clientHeight;
+      }
+    }
+  }
+
+  function fl2RenderList(sectionId){
+    const listEl = document.getElementById('fl2-list-'+sectionId);
+    listEl.innerHTML = FL2_DATA.map((it,i)=> `
+      <div class="fl-list-item${i===fl2State.idx?' active':''}" data-i="${i}">
+        <span class="fl-li-level">N4</span>
+        <span class="fl-li-mean">${it.tag}</span>
+      </div>
+    `).join('');
+    listEl.querySelectorAll('.fl-list-item').forEach(row=>{
+      row.addEventListener('click', ()=>{
+        fl2StopSpeak();
+        fl2State.idx = +row.dataset.i;
+        fl2RenderCard(sectionId);
+        if(fl2State.playing) fl2PlayCurrent(sectionId);
+      });
+    });
+  }
+
+  function fl2Advance(sectionId, mySeq){
+    if(!fl2State.playing || mySeq !== fl2State.seq) return;
+    if(!fl2State.auto) { fl2State.playing = false; fl2RenderCard(sectionId); return; }
+    fl2State.gapTimer = setTimeout(()=>{
+      if(!fl2State.playing || mySeq !== fl2State.seq) return;
+      if(fl2State.idx < FL2_DATA.length - 1){
+        fl2State.idx++;
+      } else if(fl2State.loop){
+        fl2State.idx = 0;
+      } else {
+        fl2State.playing = false;
+        fl2RenderCard(sectionId);
+        return;
+      }
+      fl2RenderCard(sectionId);
+      fl2PlayCurrent(sectionId);
+    }, 1200);
+  }
+
+  function fl2PlayCurrent(sectionId){
+    const item = FL2_DATA[fl2State.idx];
+    if(!item) return;
+    const mySeq = fl2State.seq;
+    fl2Speak(item.k, 'ja-JP', mySeq, ()=>{
+      if(!fl2State.playing || mySeq !== fl2State.seq) return;
+      if(fl2State.readKR && item.mean){
+        fl2State.gapTimer = setTimeout(()=>{
+          if(!fl2State.playing || mySeq !== fl2State.seq) return;
+          fl2Speak(item.mean, 'ko-KR', mySeq, ()=> fl2Advance(sectionId, mySeq));
+        }, 600);
+      } else {
+        fl2Advance(sectionId, mySeq);
+      }
+    });
+  }
+
+  function fl2TogglePlay(sectionId){
+    fl2State.playing = !fl2State.playing;
+    fl2RenderCard(sectionId);
+    if(fl2State.playing){ fl2PlayCurrent(sectionId); }
+    else { fl2StopSpeak(); }
+  }
+
+  function fl2Step(sectionId, delta){
+    fl2StopSpeak();
+    fl2State.idx = (fl2State.idx + delta + FL2_DATA.length) % FL2_DATA.length;
+    fl2RenderCard(sectionId);
+    if(fl2State.playing) fl2PlayCurrent(sectionId);
+  }
+
+  function fl2Init(sectionId){
+    fl2RenderList(sectionId);
+    fl2RenderCard(sectionId);
+    document.getElementById('fl2-play-'+sectionId).addEventListener('click', ()=> fl2TogglePlay(sectionId));
+    document.getElementById('fl2-prev-'+sectionId).addEventListener('click', ()=> fl2Step(sectionId, -1));
+    document.getElementById('fl2-next-'+sectionId).addEventListener('click', ()=> fl2Step(sectionId, 1));
+    document.getElementById('fl2-auto-'+sectionId).addEventListener('change', (e)=>{ fl2State.auto = e.target.checked; });
+    document.getElementById('fl2-readkr-'+sectionId).addEventListener('change', (e)=>{ fl2State.readKR = e.target.checked; });
+    document.getElementById('fl2-loop-'+sectionId).addEventListener('change', (e)=>{ fl2State.loop = e.target.checked; });
+  }
+
+  function fl2AddSection(){
+    if(!FL2_DATA.length) return;
+    const s = { id: FL2_ID, kanji:'聴二', title:'흘려듣기 2 (N4 심화)', desc:'자기소개·이메일·에세이 등 조금 더 길고 복잡한 N4 지문을 일본어→한국어 순으로 흘려듣기', status:'ready', type:'flowlisten' };
+    SECTIONS.push(s);
+    const item = document.createElement('div');
+    item.className = 'menu-item';
+    item.onclick = ()=> showScreen(s.id);
+    item.innerHTML = `<div class="menu-num">${s.kanji}</div><div class="menu-text"><div class="menu-title">${s.title}</div><div class="menu-desc">${s.desc}</div></div><div class="menu-status status-ready">학습가능</div>`;
+    menuItemsById[s.id] = item;
+
+    const screen = document.createElement('div');
+    screen.className = 'screen';
+    screen.id = 'screen-'+s.id;
+    screen.innerHTML = `<div class="screen-header"><button class="back-btn" onclick="smartBack('${s.id}')">‹</button><div class="screen-title-wrap"><div class="screen-num">${s.kanji}</div><div class="screen-title">${s.title}</div></div></div><div class="screen-body">${fl2BodyHTML(s.id)}</div>`;
+    sectionsContainer.appendChild(screen);
+
+    fl2Init(s.id);
+
+    const talkCat = CATEGORIES.find(c=> c.id==='talk');
+    if(talkCat && talkCat.sectionIds.indexOf(FL2_ID)===-1){
+      talkCat.sectionIds.push(FL2_ID);
+    }
+    sectionParentCategory[FL2_ID] = 'talk';
+    buildCategoryGrid();
+  }
+
+  fl2AddSection();
+
+  const fl2OrigShowScreen = showScreen;
+  showScreen = function(id){
+    if(id !== FL2_ID){ fl2StopSpeak(); fl2State.playing = false; }
+    return fl2OrigShowScreen(id);
+  };
+})();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
